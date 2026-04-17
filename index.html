@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calling...</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 20px;
+      box-sizing: border-box;
+    }
+
+    .caller {
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .caller h1 {
+      font-size: 32px;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .caller p {
+      margin-top: 8px;
+      opacity: 0.6;
+      font-size: 16px;
+    }
+
+    .timer {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .end-btn {
+      align-self: center;
+      margin-bottom: 50px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #ff3b30;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen" onclick="startCall()">
+    <div class="caller">
+      <h1 id="callerName">Shri Shri's Temple</h1>
+      <p id="status">Tap to Call</p>
+      <div class="timer" id="timer">00:00</div>
+    </div>
+
+    <div class="end-btn" onclick="endCall(event)">End</div>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="ringtone" src="ring.mp3" loop></audio>
+  <audio id="voicemail" src="voicemail.mp3"></audio>
+
+  <script>
+    let started = false;
+    let seconds = 0;
+    let interval;
+
+    function startCall() {
+      if (started) return;
+      started = true;
+
+      document.getElementById("status").innerText = "Calling…";
+
+      const ring = document.getElementById("ringtone");
+      const vm = document.getElementById("voicemail");
+
+      ring.play();
+
+      // After 4 seconds → connect
+      setTimeout(() => {
+        ring.pause();
+        document.getElementById("status").innerText = "Connected";
+        document.getElementById("timer").style.display = "block";
+
+        vm.play();
+
+        interval = setInterval(() => {
+          seconds++;
+          const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+          const secs = String(seconds % 60).padStart(2, "0");
+          document.getElementById("timer").innerText = mins + ":" + secs;
+        }, 1000);
+
+      }, 4000); // change this for longer ringing
+    }
+
+    function endCall(event) {
+      event.stopPropagation();
+      location.reload();
+    }
+  </script>
+
+</body>
+</html>
